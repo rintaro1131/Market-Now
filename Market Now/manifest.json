@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Market Now (EOD)",
+  "version": "0.1.0",
+  "description": "USD/JPY・S&P500（終値）・BTC・ETHをまとめて確認",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": [
+    "https://api.frankfurter.dev/*",
+    "https://open.er-api.com/*",
+    "https://api.coinbase.com/*",
+    "https://stooq.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Market Now (EOD)" },
+  "options_page": "options.html",
+  "icons": { "128": "icons/128.png" }
+}

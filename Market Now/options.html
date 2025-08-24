@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Now (EOD) - 設定</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Market Now (EOD) - 設定</h1>
+      <p class="subtitle">市場データの取得設定を変更できます</p>
+    </header>
+
+    <main>
+      <form id="settingsForm">
+        <!-- Auto Update Interval -->
+        <section class="settings-section">
+          <h2>自動更新間隔</h2>
+          <p class="description">バックグラウンドで市場データを自動取得する間隔を設定します</p>
+          
+          <div class="setting-item">
+            <div class="slider-container">
+              <label for="pollMinutes" class="slider-label">
+                更新間隔: <span id="pollMinutesValue">5</span> 分
+              </label>
+              <input 
+                type="range" 
+                id="pollMinutes" 
+                name="pollMinutes" 
+                min="1" 
+                max="30" 
+                value="5" 
+                class="slider"
+              >
+              <div class="slider-scale">
+                <span>1分</span>
+                <span>15分</span>
+                <span>30分</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FX Provider Selection -->
+        <section class="settings-section">
+          <h2>為替レートプロバイダ</h2>
+          <p class="description">USD/JPY為替レートの取得元を選択します（失敗時は自動でフォールバックされます）</p>
+          
+          <div class="setting-item">
+            <div class="radio-group">
+              <div class="radio-item">
+                <input 
+                  type="radio" 
+                  id="frankfurter" 
+                  name="fxProvider" 
+                  value="frankfurter" 
+                  checked
+                >
+                <label for="frankfurter" class="radio-label">
+                  <div class="radio-title">Frankfurter API</div>
+                  <div class="radio-description">欧州中央銀行データベース（推奨）</div>
+                </label>
+              </div>
+              
+              <div class="radio-item">
+                <input 
+                  type="radio" 
+                  id="er-api" 
+                  name="fxProvider" 
+                  value="er-api"
+                >
+                <label for="er-api" class="radio-label">
+                  <div class="radio-title">Open Exchange Rates API</div>
+                  <div class="radio-description">代替為替レートAPI</div>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Current Status -->
+        <section class="settings-section">
+          <h2>現在の状態</h2>
+          
+          <div class="status-grid">
+            <div class="status-item">
+              <span class="status-label">最終更新:</span>
+              <span id="lastUpdate" class="status-value">--</span>
+            </div>
+            
+            <div class="status-item">
+              <span class="status-label">データ状態:</span>
+              <span id="dataStatus" class="status-value">--</span>
+            </div>
+            
+            <div class="status-item">
+              <span class="status-label">次回更新予定:</span>
+              <span id="nextUpdate" class="status-value">--</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <section class="actions">
+          <button type="submit" id="saveBtn" class="btn btn-primary">
+            設定を保存
+          </button>
+          
+          <button type="button" id="resetBtn" class="btn btn-secondary">
+            デフォルトに戻す
+          </button>
+          
+          <button type="button" id="refreshBtn" class="btn btn-accent">
+            今すぐ更新
+          </button>
+        </section>
+      </form>
+    </main>
+
+    <footer>
+      <p class="footer-text">
+        Market Now (EOD) v0.1.0 | 
+        <a href="#" id="feedbackLink" class="footer-link">フィードバック</a>
+      </p>
+    </footer>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast">
+      <span id="toastMessage"></span>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

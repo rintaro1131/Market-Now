@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Now (EOD)</title>
+    <meta name="description" content="USD/JPY・S&P500（終値）・BTC・ETHをひと目で確認できるChrome拡張のダウンロードサイト。">
+    
+    <!-- TODO: 実ドメインに差し替える -->
+    <link rel="canonical" href="https://example.com/">
+    
+    <!-- Favicon設定は削除 -->
+    
+    <!-- OGP -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Market Now (EOD)">
+    <meta property="og:description" content="USD/JPY・S&P500（終値）・BTC・ETHをひと目で確認できるChrome拡張。">
+    <!-- TODO: 実ドメインに差し替える -->
+    <meta property="og:url" content="https://example.com/">
+    
+    <!-- Twitterカード -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Market Now (EOD)">
+    <meta name="twitter:description" content="USD/JPY・S&P500（終値）・BTC・ETHをひと目で確認できるChrome拡張。">
+    
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <h1>Market Now (EOD)</h1>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-container">
+                <h2 class="hero-title">Market Now (EOD)</h2>
+                <p class="hero-subtitle">USD/JPY・S&P500（終値）・BTC・ETHをひと目で</p>
+                <a href="./Market-Now.zip" class="download-btn" id="downloadBtn">ダウンロード（zip）</a>
+                <p class="install-note">zipを解凍し、フォルダをChromeに読み込んでください</p>
+            </div>
+        </section>
+
+        <section class="install-section">
+            <div class="container">
+                <h2>Chromeへの適用方法</h2>
+                <ol class="install-steps">
+                    <li>Market-Now.zip をダウンロードして解凍</li>
+                    <li>Chromeで chrome://extensions/ を開く</li>
+                    <li>右上の「デベロッパーモード」をオン</li>
+                    <li>「パッケージ化されていない拡張機能を読み込む」をクリック</li>
+                    <li>解凍してできたフォルダ（Market Now (EOD)）を選択</li>
+                    <li>ツールバーの拡張機能アイコンをピン留めすると便利</li>
+                    <li>データ更新はポップアップの更新ボタン、または自動更新（既定5分）</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="sources-section">
+            <div class="container">
+                <h2>情報ソース</h2>
+                <ul class="sources-list">
+                    <li><a href="https://api.frankfurter.dev/">Frankfurter（為替 USD→JPY）</a></li>
+                    <li><a href="https://open.er-api.com/">open.er-api（為替フォールバック）</a></li>
+                    <li><a href="https://api.coinbase.com/">Coinbase v2 Prices（BTC/ETH）</a></li>
+                    <li><a href="https://stooq.com/">Stooq（S&P500 終値CSV）</a></li>
+                </ul>
+                <p class="sources-note">本拡張は上記の公開エンドポイントから取得したデータを表示します。S&P500は日次終値のため市場休日は更新されません。</p>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <div class="container">
+                <h2>よくある質問</h2>
+                <div class="faq-controls">
+                    <button type="button" id="expandAll">すべて展開</button>
+                    <button type="button" id="collapseAll">すべて閉じる</button>
+                </div>
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>データの更新頻度は？</summary>
+                        <p>既定では5分間隔で自動更新されます。手動更新はポップアップ内の更新ボタンをクリックしてください。</p>
+                    </details>
+                    
+                    <details class="faq-item">
+                        <summary>S&P500が今日動いていないように見える</summary>
+                        <p>S&P500は日次終値データのため、市場休日（土日・祝日）は前営業日の数値が表示されます。</p>
+                    </details>
+                    
+                    <details class="faq-item">
+                        <summary>数値が表示されない（staleが出る）</summary>
+                        <p>ネットワーク接続やAPI側の問題が考えられます。しばらく待ってから手動更新をお試しください。</p>
+                    </details>
+                    
+                    <details class="faq-item">
+                        <summary>為替プロバイダの切替</summary>
+                        <p>Frankfurterが利用できない場合、自動的にopen.er-apiにフォールバックされます。</p>
+                    </details>
+                    
+                    <details class="faq-item">
+                        <summary>プライバシー（送信データの有無）</summary>
+                        <p>本拡張は外部サービスからデータを取得するのみで、個人情報の送信は一切行いません。</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; Market Now (EOD) | <a href="mailto:contact@example.com">お問い合わせ</a></p>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+</html>

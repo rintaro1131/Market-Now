@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Now (EOD)</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Market Now (EOD)</h1>
+      <div class="header-actions">
+        <button id="refreshBtn" class="action-btn refresh-btn" title="手動更新">
+          <span>🔄</span>
+        </button>
+        <button id="optionsBtn" class="action-btn options-btn" title="設定">
+          <span>⚙️</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="market-grid">
+      <!-- USD/JPY Card -->
+      <div class="market-card" data-market="usd_jpy">
+        <div class="card-header">
+          <span class="market-label">USD/JPY</span>
+          <span class="stale-badge" id="usdJpyStale">STALE</span>
+        </div>
+        <div class="card-value">
+          <span class="currency">¥</span>
+          <span class="value" id="usdJpyValue">--</span>
+        </div>
+      </div>
+
+      <!-- S&P 500 Card -->
+      <div class="market-card" data-market="sp500">
+        <div class="card-header">
+          <span class="market-label">S&P 500</span>
+          <span class="stale-badge" id="sp500Stale">STALE</span>
+        </div>
+        <div class="card-value">
+          <span class="currency">$</span>
+          <span class="value" id="sp500Value">--</span>
+        </div>
+        <div class="card-subtitle">
+          <span class="label">終値</span>
+          <span class="date" id="sp500Date">--</span>
+        </div>
+      </div>
+
+      <!-- BTC Card -->
+      <div class="market-card" data-market="btc">
+        <div class="card-header">
+          <span class="market-label">BTC</span>
+          <span class="stale-badge" id="btcStale">STALE</span>
+        </div>
+        <div class="card-value">
+          <div class="dual-price">
+            <div class="price-row">
+              <span class="currency">$</span>
+              <span class="value" id="btcUsdValue">--</span>
+            </div>
+            <div class="price-row">
+              <span class="currency">¥</span>
+              <span class="value" id="btcJpyValue">--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ETH Card -->
+      <div class="market-card" data-market="eth">
+        <div class="card-header">
+          <span class="market-label">ETH</span>
+          <span class="stale-badge" id="ethStale">STALE</span>
+        </div>
+        <div class="card-value">
+          <div class="dual-price">
+            <div class="price-row">
+              <span class="currency">$</span>
+              <span class="value" id="ethUsdValue">--</span>
+            </div>
+            <div class="price-row">
+              <span class="currency">¥</span>
+              <span class="value" id="ethJpyValue">--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="last-updated">
+        <span>最終更新: </span>
+        <span id="lastUpdated">--</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
